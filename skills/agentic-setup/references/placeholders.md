@@ -5,7 +5,7 @@ Fill every `{{NAME}}`. When the repo has no answer, use the "If none" column; ne
 | Placeholder | Meaning | Example | If none |
 |---|---|---|---|
 | `PROJECT_NAME` | the system's name | `Vendor Hub` | the repo name |
-| `READ_ORDER_EXTRA` | numbered lines continuing from `2.`: docs to read after `CLAUDE.md` | `2. docs/architecture.md — …` | delete the line |
+| `READ_ORDER_EXTRA` | numbered lines continuing from `2.`: docs to read after `CLAUDE.md` | `2. docs/architecture.md — …`; with the knowledge wiki, also `docs/agents/wiki.md` and `docs/wiki/wiki/index.md` | delete the line |
 | `INTEGRATION_BRANCH` | the branch PRs target | `develop` | the default branch |
 | `SPEC_DIR` | folder for specs | `docs/specs` | `docs/specs` |
 | `ID_PATTERN` | traceability ID as written in titles and folders | `REQ-NNN` | see "No traceability ID" |
@@ -21,8 +21,9 @@ Fill every `{{NAME}}`. When the repo has no answer, use the "If none" column; ne
 | `DRAFT_PR_LINE` | whether a draft PR opens at the start of implementation | `Open the draft PR with gh pr create --draft --base develop.` | if the repo forbids pushing before the human asks: `Do not push or open a PR yet; commits stay local until the human asks for the PR.` |
 | `PR_READY_LINE` | how the PR becomes ready | `` `gh pr ready`. `` | if pushing waits for the human: `stop and wait for the human to ask for the PR.` |
 | `TEST_CONCURRENCY` | starts with a space — a limit on running tests in parallel | `` Run the test suite one implementer at a time, because the integration tests share one database.`` | empty |
+| `WIKI_STEP` | who updates the knowledge wiki during `/implement-spec` | ``Implementers leave `docs/wiki/` alone. After the last ticket merges, update the wiki once on the integration branch, following `docs/agents/wiki.md`.`` | no wiki: delete the bullet |
 | `HUMAN_BOARD_LINE` | one sentence on the human tracker | `Jira ABC stays the human board: one card per requirement.` | delete the sentence |
-| `MODULE_DOCS_LINE` | where per-module docs live | `The docs/wiki/ page of each module you touch (the code wins over it).` | `The README.` |
+| `MODULE_DOCS_LINE` | where per-module docs live | with the knowledge wiki: `` The wiki article of each module you touch, found through `docs/wiki/wiki/index.md` (the code wins over it).`` | `The README.` |
 | `ADR_DIR` | ADR folder | `docs/adr` | `docs/adr` (created with the first ADR) |
 
 ## No traceability ID

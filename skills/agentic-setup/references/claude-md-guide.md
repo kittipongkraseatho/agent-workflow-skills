@@ -10,6 +10,8 @@ Write it in the language the team writes its docs in. Keep product names, comman
 
 One line on what the file is, then where the deeper docs live (architecture doc, wiki, ADR folder) and which wins when they disagree with the code. The code wins.
 
+With the knowledge wiki, name it here as the map of how the system works today: its entry point `docs/wiki/wiki/index.md` and its rules `docs/agents/wiki.md`.
+
 ### 2. Overview (≤ 3 lines)
 
 What the system is, who uses it, its architecture in one phrase (monolith / services / processes), and anything out of scope that agents keep trying to build.
@@ -35,6 +37,8 @@ API shape, error format, pagination, validation, time zone, logging fields, cros
 ### 7. Testing and Definition of Done
 
 The commands that must be green before a task is done (lint, typecheck, unit, integration) exactly as the repo runs them, and what every PR must include (tests for new endpoints, docs updated, requirement ID).
+
+With the knowledge wiki, one of those lines is: a PR that changes behaviour updates `docs/wiki/` in the same PR, following `docs/agents/wiki.md`; a pure refactor says "no wiki change" in the PR body. `code-review` treats a Definition of Done breach as a hard violation, so this line is what gets a stale wiki caught in review.
 
 ### 8. Workflow
 
@@ -69,6 +73,11 @@ Put stack rows first, naming the folder they apply to (`apps/api` → `nestjs-be
 - The hook (`.claude/hooks/skill-reminder.mjs`) reads this table on every prompt, so editing the table is enough.
 - Add a skill with `npx skills@1.9.0 add <owner>/<repo>@<commit> --skill <name> -a claude-code -a codex --copy`, after reading it at that commit.
 - Delivery loop (if adopted): `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement-spec` → `/pr` → `/retro`; read `docs/agents/loop.md` before each step.
+- Knowledge wiki (if adopted): add the row below, and one line saying `docs/agents/wiki.md` wins over the skill.
+
+  ```md
+  | update the wiki after a behaviour change / add a document to the wiki / answer from the wiki / lint the wiki | `karpathy-llm-wiki` |
+  ```
 
 ### 10. Anti-goals
 

@@ -83,6 +83,9 @@ function main() {
   if (existsSync(join(root, "docs", "agents", "loop.md"))) {
     parts.push("Delivery loop steps: read docs/agents/loop.md first.");
   }
+  if (existsSync(join(root, "docs", "agents", "wiki.md"))) {
+    parts.push("Wiki (docs/agents/wiki.md): read the module's article before changing it, and update the wiki in the same change when behaviour changes.");
+  }
   parts.push("CLAUDE.md wins over any skill rule that conflicts with it. Skip this for questions that need no code.");
   process.stdout.write(parts.join(" ") + "\n");
 }

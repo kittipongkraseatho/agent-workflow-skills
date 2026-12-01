@@ -44,6 +44,7 @@ Ask in the language the human writes in. Facts about the code come from a subage
 - Each implementer loads the `CLAUDE.md` skill-table rows for the code it touches, then `tdd`. It reports done only after `{{CHECK_COMMAND}}` is green{{EXTRA_CHECK}}.
 - Commands that touch shared resources ({{HUMAN_ONLY_COMMANDS}}) need the human; record the need under the ticket's `## Comments`.
 - The merger merges into the integration branch, reruns `{{CHECK_COMMAND}}`, then closes the ticket.
+- {{WIKI_STEP}}
 - Run `code-review` with fixed point `origin/{{INTEGRATION_BRANCH}}` and the spec as its spec source, fix what it finds, write the body with `/pr`, then {{PR_READY_LINE}} The human reviews and merges.
 
 ## /pr

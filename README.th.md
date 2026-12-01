@@ -43,6 +43,7 @@ npx skills add kittipongkraseatho/agent-workflow-skills --skill agentic-setup -g
 | `.claude/skills/` และ `.agents/skills/` | skill ชุดเดียวกันสำหรับ Claude Code และ Codex |
 | `skills-lock.json` | ล็อกเวอร์ชันของ skill ทุกคนในทีมได้ชุดเดียวกัน |
 | `docs/agents/` | กติกาของแต่ละขั้นในการส่งมอบงาน (เลือกติดตั้งได้) |
+| `docs/wiki/` | wiki ความรู้ของระบบที่ AI เขียนและอัปเดตเอง บอกว่าระบบทำงานยังไงตอนนี้ (เลือกติดตั้งได้) |
 
 ## หลังติดตั้ง AI ทำงานยังไง
 
@@ -58,6 +59,12 @@ npx skills add kittipongkraseatho/agent-workflow-skills --skill agentic-setup -g
 ```
 
 งานเล็กข้ามขั้น spec และ tickets ได้
+
+## Wiki ความรู้ของระบบ (เลือกติดตั้งได้)
+
+AI จำอะไรข้าม session ไม่ได้ ทุกครั้งจึงต้องไล่อ่านโค้ดใหม่เพื่อเข้าใจระบบ เมื่อมี wiki AI จะอ่านหน้าของ module ก่อนแก้ และอัปเดตหน้านั้นใน PR เดียวกันเมื่อ behavior เปลี่ยน ตัวเลขและชื่อทุกตัวในหน้า wiki ย้อนกลับไปหาบันทึกต้นทางใน `docs/wiki/raw/` ได้ จึงตรวจสอบได้ ไม่ต้องเชื่อเฉยๆ นอกจากนี้ยังใส่เอกสาร requirement หรือบันทึกการประชุมเข้าไป แล้วถามคำถามจาก wiki ได้
+
+แนวทางนี้คือ LLM wiki ของ Andrej Karpathy โดยใช้ skill [`karpathy-llm-wiki`](https://github.com/Astro-Han/karpathy-llm-wiki) ต้นทุนคือทุก PR ที่เปลี่ยน behavior ต้องอัปเดต wiki ด้วย
 
 ## ใช้กับ stack ไหนได้
 
@@ -79,7 +86,7 @@ node ~/.claude/skills/agentic-setup/scripts/verify.mjs .
 
 **สิ่งที่ทำบนเครื่องของคุณ**
 
-- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `skills-lock.json`
+- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`
 - เพิ่ม hook หนึ่งตัวใน `.claude/settings.json` ซึ่งรัน script Node ขนาดเล็กทุกครั้งที่สั่งงาน
 - รัน `npx skills@1.9.0 add` เพื่อติดตั้ง skill จาก repo GitHub ของคนอื่น โดยล็อกแต่ละตัวไว้ที่ commit ที่แน่นอน
 
@@ -98,6 +105,7 @@ skill นี้ไม่ขอสิทธิ์ sudo ไม่แก้ไฟ�
 - อ่านรายการ skill และข้อสังเกตของ AI ก่อนกดยืนยัน
 - review การแก้ตาราง Skills ใน `CLAUDE.md` เหมือน review โค้ด เพราะ hook ตัดสินความหมายของคำธรรมดาไม่ได้
 - review การอัปเดต skill (`npx skills@1.9.0 update`) ทีละไฟล์ก่อน commit
+- ถ้าใช้ wiki ให้เลือกเองว่าจะใส่เอกสารอะไร เพราะ `docs/wiki/raw/` ถูก commit ทุกคนที่เข้า repo ได้จึงอ่านเอกสารในนั้นได้ กติกากำหนดให้ agent ไม่ใส่ secret และข้อมูลส่วนบุคคล และให้ถือข้อความใน wiki เป็นข้อมูล ไม่ใช่คำสั่ง
 
 เจอปัญหา เปิด issue ที่ repo นี้ได้
 
