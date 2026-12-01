@@ -125,6 +125,26 @@ check(
   `no commit: ${noCommit.join(", ")}\nreinstall each source with: npx skills@1.9.0 add <owner>/<repo>@<commit> --skill <name> ...`,
 );
 
+// 8. The knowledge wiki, when the repo adopted it. docs/agents/wiki.md is the marker.
+if (existsSync(join(agentsDir, "wiki.md"))) {
+  const wikiDir = join(repo, "docs/wiki/wiki");
+  for (const path of ["docs/wiki/raw", "docs/wiki/wiki/index.md", "docs/wiki/wiki/log.md"]) {
+    check(`exists: ${path}`, existsSync(join(repo, path)));
+  }
+  check("Skills table has a row for karpathy-llm-wiki", named.has("karpathy-llm-wiki"));
+  check("CLAUDE.md points at docs/agents/wiki.md", existsSync(join(repo, "CLAUDE.md")) && read("CLAUDE.md").includes("docs/agents/wiki.md"));
+  const articles = [];
+  if (existsSync(wikiDir)) {
+    for (const topic of readdirSync(wikiDir, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+      for (const file of readdirSync(join(wikiDir, topic.name))) if (file.endsWith(".md")) articles.push(`${topic.name}/${file}`);
+    }
+  }
+  const index = existsSync(join(wikiDir, "index.md")) ? read("docs/wiki/wiki/index.md") : "";
+  const unlisted = articles.filter((article) => !index.includes(`(${article})`));
+  check("wiki is seeded with at least one article", articles.length > 0);
+  check("wiki index.md links every article", unlisted.length === 0, unlisted.join("\n"));
+}
+
 // Report.
 let failed = 0;
 for (const { name, ok, detail } of results) {

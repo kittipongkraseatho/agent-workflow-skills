@@ -43,6 +43,16 @@ These carry the workflow. They do not depend on the stack.
 
 `grill-me` (same source) is for a human to call on purpose; install it only when asked.
 
+## Knowledge wiki set (when the repo adopts the wiki)
+
+| Skill | Source | Used for |
+|---|---|---|
+| `karpathy-llm-wiki` | `Astro-Han/karpathy-llm-wiki` | keep `docs/wiki/` current: ingest a change or a document, answer from the wiki, lint it |
+
+The skill assumes a personal knowledge base at the repo root. `docs/agents/wiki.md` moves it to `docs/wiki/` and adds the rules a shared codebase needs, so install both or neither. Its evidence check is a Python script; the rest of the skill works without Python.
+
+Its Ingest step fetches URLs, which the reading rule in the main skill tells you to flag. Say so in the proposal: fetching sources is what the skill is for, and `docs/agents/wiki.md` limits it to sources a human names.
+
 ## Stack sets
 
 | Stack signal | Skill | Source |
@@ -73,4 +83,4 @@ If nothing trustworthy exists, install no stack skill and say so. The core set w
 
 ## Skills that should not go in a dev repo
 
-Design and animation skills (`animate`, `apple-design`, `better-ui`, …), `caveman` and `karpathy-llm-wiki` are not dev workflow. Add them only when the human asks.
+Design and animation skills (`animate`, `apple-design`, `better-ui`, …) and `caveman` are not dev workflow. Add them only when the human asks.

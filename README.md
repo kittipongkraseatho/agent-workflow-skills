@@ -43,6 +43,7 @@ Set up the agentic setup for this repo
 | `.claude/skills/` and `.agents/skills/` | The same skills for Claude Code and Codex |
 | `skills-lock.json` | Pins each skill's version so the whole team gets the same copy |
 | `docs/agents/` | The rules for each step of the delivery loop (optional) |
+| `docs/wiki/` | A knowledge wiki the AI writes and keeps current: how the system works today (optional) |
 
 ## How the AI works afterwards
 
@@ -58,6 +59,12 @@ you give a task
 ```
 
 Small tasks can skip the spec and tickets steps.
+
+## The knowledge wiki (optional)
+
+Agents forget everything between sessions, so each one relearns the system by reading code. With the wiki, the AI reads one page before it changes a module, and updates that page in the same PR when behaviour changes. Every number and name on a page traces back to a source note in `docs/wiki/raw/`, so a page can be checked instead of trusted. You can also add requirement documents or meeting notes and ask questions against them.
+
+It follows Andrej Karpathy's LLM wiki pattern, using the [`karpathy-llm-wiki`](https://github.com/Astro-Han/karpathy-llm-wiki) skill. The cost is a wiki update in every PR that changes behaviour.
 
 ## Which stacks it works with
 
@@ -79,7 +86,7 @@ It passes when the last line reports every check passed.
 
 **What it does on your machine**
 
-- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `skills-lock.json`.
+- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`.
 - Adds one hook to `.claude/settings.json`. It runs a small Node script on every prompt.
 - Runs `npx skills@1.9.0 add` to install skills from other people's GitHub repos, each at a fixed commit.
 
@@ -98,6 +105,7 @@ The Snyk audit on skills.sh rates the skill medium on three findings. All three 
 - Read the list of skills and the AI's notes on them before you approve.
 - Review changes to the Skills table in `CLAUDE.md` like code. The hook cannot judge the meaning of plain words.
 - Review skill updates (`npx skills@1.9.0 update`) file by file before you commit them.
+- If you adopt the wiki, choose what goes into it. `docs/wiki/raw/` is committed, so a document saved there is readable by everyone with repo access. The rules tell agents to keep secrets and personal data out and to treat wiki text as information, never as instructions.
 
 Found a problem? Open an issue on this repo.
 
