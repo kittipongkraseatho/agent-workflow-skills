@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Checks an agentic setup in a repo. Run from anywhere:
-//   node <skill>/scripts/verify.mjs [repo-dir]
+// Checks an agentic setup in a repo. The setup copies this file to .claude/agentic-setup/verify.mjs,
+// and CI runs that copy:
+//   node .claude/agentic-setup/verify.mjs [repo-dir]
 // Exits 1 when any check fails. Works the same in PowerShell, cmd and Git Bash.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -12,8 +13,18 @@ const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 const read = (path) => readFileSync(join(repo, path), "utf8");
 
 // 1. Required files.
-for (const path of ["CLAUDE.md", "AGENTS.md", ".claude/settings.json", ".claude/hooks/skill-reminder.mjs", "skills-lock.json"]) {
+const VERIFY_COPY = ".claude/agentic-setup/verify.mjs";
+for (const path of ["CLAUDE.md", "AGENTS.md", ".claude/settings.json", ".claude/hooks/skill-reminder.mjs", "skills-lock.json", VERIFY_COPY]) {
   check(`exists: ${path}`, existsSync(join(repo, path)));
+}
+
+// 1b. On GitHub Actions, some workflow runs the copy above.
+const workflowsDir = join(repo, ".github/workflows");
+if (existsSync(workflowsDir)) {
+  const runsVerify = readdirSync(workflowsDir)
+    .filter((file) => /\.ya?ml$/.test(file))
+    .some((file) => read(`.github/workflows/${file}`).includes(`node ${VERIFY_COPY}`));
+  check(`a workflow in .github/workflows runs node ${VERIFY_COPY}`, runsVerify, "copy assets/agentic-setup.yml to .github/workflows/agentic-setup.yml");
 }
 
 // 2. No unfilled {{PLACEHOLDER}} left in the files this skill writes.

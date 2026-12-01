@@ -44,6 +44,8 @@ npx skills add kittipongkraseatho/agent-workflow-skills --skill agentic-setup -g
 | `skills-lock.json` | ล็อกเวอร์ชันของ skill ทุกคนในทีมได้ชุดเดียวกัน |
 | `docs/agents/` | กติกาของแต่ละขั้นในการส่งมอบงาน (เลือกติดตั้งได้) |
 | `docs/wiki/` | wiki ความรู้ของระบบที่ AI เขียนและอัปเดตเอง บอกว่าระบบทำงานยังไงตอนนี้ (เลือกติดตั้งได้) |
+| `.claude/agentic-setup/verify.mjs` | ตรวจว่าการตั้งค่าทั้งหมดครบและสอดคล้องกัน |
+| `.github/workflows/agentic-setup.yml` | รันการตรวจนั้นทุก PR ที่แตะไฟล์ของ agent (GitHub Actions) |
 
 ## หลังติดตั้ง AI ทำงานยังไง
 
@@ -75,10 +77,10 @@ AI จำอะไรข้าม session ไม่ได้ ทุกครั�
 ## ตรวจว่าตั้งค่าครบ
 
 ```bash
-node ~/.claude/skills/agentic-setup/scripts/verify.mjs .
+node .claude/agentic-setup/verify.mjs .
 ```
 
-ผ่านเมื่อบรรทัดสุดท้ายขึ้นว่า checks passed ครบทุกข้อ
+ผ่านเมื่อบรรทัดสุดท้ายขึ้นว่า checks passed ครบทุกข้อ CI รันคำสั่งเดียวกันนี้ทุก PR ที่แก้ `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `docs/agents/` หรือ `docs/wiki/` การตั้งค่าที่พังจึงไม่หลุดเข้าไปโดยไม่มีใครเห็น ถ้าต้องการให้ merge ไม่ได้จนกว่าจะผ่าน ให้ตั้ง `agentic-setup / verify` เป็น required check ใน branch protection หรือ ruleset
 
 ## ความปลอดภัย
 
@@ -86,7 +88,8 @@ node ~/.claude/skills/agentic-setup/scripts/verify.mjs .
 
 **สิ่งที่ทำบนเครื่องของคุณ**
 
-- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`
+- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/workflows/agentic-setup.yml`
+- job ใน CI อ่าน repo อย่างเดียว: `contents: read`, `actions/checkout` ล็อกไว้ที่ commit และไม่เก็บ credential ไว้หลัง checkout
 - เพิ่ม hook หนึ่งตัวใน `.claude/settings.json` ซึ่งรัน script Node ขนาดเล็กทุกครั้งที่สั่งงาน
 - รัน `npx skills@1.9.0 add` เพื่อติดตั้ง skill จาก repo GitHub ของคนอื่น โดยล็อกแต่ละตัวไว้ที่ commit ที่แน่นอน
 

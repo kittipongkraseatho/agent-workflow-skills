@@ -44,6 +44,8 @@ Set up the agentic setup for this repo
 | `skills-lock.json` | Pins each skill's version so the whole team gets the same copy |
 | `docs/agents/` | The rules for each step of the delivery loop (optional) |
 | `docs/wiki/` | A knowledge wiki the AI writes and keeps current: how the system works today (optional) |
+| `.claude/agentic-setup/verify.mjs` | Checks that the whole setup is complete and consistent |
+| `.github/workflows/agentic-setup.yml` | Runs that check on every PR that touches the agent files (GitHub Actions) |
 
 ## How the AI works afterwards
 
@@ -75,10 +77,10 @@ Tested on a NestJS + Nuxt monorepo and on a Go service.
 ## Check that the setup is complete
 
 ```bash
-node ~/.claude/skills/agentic-setup/scripts/verify.mjs .
+node .claude/agentic-setup/verify.mjs .
 ```
 
-It passes when the last line reports every check passed.
+It passes when the last line reports every check passed. CI runs the same command on every PR that changes `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `docs/agents/` or `docs/wiki/`, so a broken setup cannot merge unnoticed. To block the merge, make `agentic-setup / verify` a required check in your branch protection or ruleset.
 
 ## Security
 
@@ -86,7 +88,8 @@ It passes when the last line reports every check passed.
 
 **What it does on your machine**
 
-- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`.
+- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/workflows/agentic-setup.yml`.
+- The CI job only reads the repo: `contents: read`, `actions/checkout` pinned to a commit, no credentials kept after checkout.
 - Adds one hook to `.claude/settings.json`. It runs a small Node script on every prompt.
 - Runs `npx skills@1.9.0 add` to install skills from other people's GitHub repos, each at a fixed commit.
 
