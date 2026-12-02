@@ -128,6 +128,12 @@ test("a Skills row naming a skill that is not installed fails", (t) => {
   assert.ok(verify(dir).failed.includes("skill installed: code-review"));
 });
 
+test("a setup without tdd in the Skills table fails", (t) => {
+  const dir = setUpRepo(t);
+  write(dir, "CLAUDE.md", readFileSync(join(dir, "CLAUDE.md"), "utf8").replace("| new feature / bug fix / tests | `tdd` |\n", ""));
+  assert.deepEqual(verify(dir).failed, ["Skills table has a row for tdd"]);
+});
+
 test("a seeded and wired wiki passes", (t) => {
   const dir = setUpRepo(t, { extraRows: [WIKI_ROW] });
   seedWiki(dir);

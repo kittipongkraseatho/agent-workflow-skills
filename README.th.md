@@ -54,7 +54,7 @@ npx skills add kittipongkraseatho/agent-workflow-skills --skill agentic-setup -g
   → hook เตือนตาราง skill
   → AI อ่านกฎใน CLAUDE.md แล้วโหลด skill ที่ตรงกับงาน
   → คุยให้เข้าใจตรงกัน → เขียน spec → แตกเป็น tickets   (คุณอนุมัติ)
-  → เขียนโค้ดแบบ test ก่อน
+  → เขียนโค้ดแบบ test ก่อน (skill `tdd` ติดตั้งให้ทุกครั้ง)
   → รัน lint + test จนเขียว → AI review โค้ดตัวเอง
   → เปิด PR                                              (คุณ review และ merge)
   → /retro เอาบทเรียนกลับไปปรับกฎ

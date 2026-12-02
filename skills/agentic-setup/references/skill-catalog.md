@@ -19,7 +19,7 @@ npx skills@1.9.0 add <owner>/<repo>@<commit> --skill <name> -a claude-code -a co
 
 ## Core set (every repo)
 
-These carry the workflow. They do not depend on the stack.
+These carry the workflow. They do not depend on the stack. `tdd` is required: `verify.mjs` fails without its row in the Skills table.
 
 | Skill | Source | Used for |
 |---|---|---|
