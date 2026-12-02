@@ -54,7 +54,7 @@ you give a task
   → the hook reminds the AI of the skill table
   → the AI reads the rules in CLAUDE.md and loads the matching skill
   → talk it through → write a spec → split into tickets   (you approve)
-  → write code test-first
+  → write code test-first (the `tdd` skill, installed in every setup)
   → run lint + tests until green → the AI reviews its own code
   → open a PR                                             (you review and merge)
   → /retro feeds lessons back into the rules
