@@ -124,6 +124,9 @@ for (const name of named) {
   check(`skill installed: ${name}`, missing.length === 0, missing.length ? `missing from ${missing.join(", ")}` : "");
 }
 
+// 6b. Skills every setup carries, whatever else the human picks. Check 6 then makes sure each is installed.
+for (const name of ["tdd"]) check(`Skills table has a row for ${name}`, named.has(name));
+
 // 7. Git-sourced skills record the commit they came from, so the files trace to the
 // exact upstream content a human read.
 const GIT_SOURCE_TYPES = new Set(["github", "gitlab", "git"]);
