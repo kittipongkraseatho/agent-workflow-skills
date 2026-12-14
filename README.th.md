@@ -3,7 +3,7 @@
 
 [English](README.md) · **ไทย**
 
-Skill สำหรับ AI coding agent (Claude Code และ Codex) ตอนนี้มี 1 ตัว: **`agentic-setup`**
+Skill สำหรับ AI coding agent (Claude Code, Codex, Cursor, GitHub Copilot และ Antigravity) ตอนนี้มี 1 ตัว: **`agentic-setup`**
 
 ## agentic-setup ทำอะไร
 
@@ -38,9 +38,10 @@ npx skills add kittipongkraseatho/agent-workflow-skills --skill agentic-setup -g
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `CLAUDE.md` | กฎทั้งหมดของ repo และตารางว่างานแบบไหนใช้ skill ตัวไหน |
-| `AGENTS.md` | ชี้ให้ Codex และ agent อื่นไปอ่าน `CLAUDE.md` (ไม่มีกฎซ้ำ) |
+| `AGENTS.md` | ชี้ให้ Codex, Cursor และ Antigravity ไปอ่าน `CLAUDE.md` (ไม่มีกฎซ้ำ) |
+| `.github/copilot-instructions.md` | ตัวชี้แบบเดียวกันสำหรับ GitHub Copilot (เฉพาะทีมที่ใช้) |
 | `.claude/hooks/skill-reminder.mjs` | hook ที่อ่านตาราง skill จาก `CLAUDE.md` มาเตือน AI ทุกครั้งที่สั่งงาน |
-| `.claude/skills/` และ `.agents/skills/` | skill ชุดเดียวกันสำหรับ Claude Code และ Codex |
+| `.claude/skills/` และ `.agents/skills/` | skill ชุดเดียวกันสำหรับทุก agent (Claude Code อ่านที่แรก ตัวอื่นอ่านที่หลัง) |
 | `skills-lock.json` | ล็อกเวอร์ชันของ skill ทุกคนในทีมได้ชุดเดียวกัน |
 | `docs/agents/` | กติกาของแต่ละขั้นในการส่งมอบงาน (เลือกติดตั้งได้) |
 | `docs/wiki/` | wiki ความรู้ของระบบที่ AI เขียนและอัปเดตเอง บอกว่าระบบทำงานยังไงตอนนี้ (เลือกติดตั้งได้) |
@@ -80,7 +81,7 @@ AI จำอะไรข้าม session ไม่ได้ ทุกครั�
 node .claude/agentic-setup/verify.mjs .
 ```
 
-ผ่านเมื่อบรรทัดสุดท้ายขึ้นว่า checks passed ครบทุกข้อ CI รันคำสั่งเดียวกันนี้ทุก PR ที่แก้ `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `docs/agents/` หรือ `docs/wiki/` การตั้งค่าที่พังจึงไม่หลุดเข้าไปโดยไม่มีใครเห็น ถ้าต้องการให้ merge ไม่ได้จนกว่าจะผ่าน ให้ตั้ง `agentic-setup / verify` เป็น required check ใน branch protection หรือ ruleset
+ผ่านเมื่อบรรทัดสุดท้ายขึ้นว่า checks passed ครบทุกข้อ CI รันคำสั่งเดียวกันนี้ทุก PR ที่แก้ `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `.github/copilot-instructions.md`, `docs/agents/` หรือ `docs/wiki/` การตั้งค่าที่พังจึงไม่หลุดเข้าไปโดยไม่มีใครเห็น ถ้าต้องการให้ merge ไม่ได้จนกว่าจะผ่าน ให้ตั้ง `agentic-setup / verify` เป็น required check ใน branch protection หรือ ruleset
 
 ## ความปลอดภัย
 
@@ -88,7 +89,7 @@ node .claude/agentic-setup/verify.mjs .
 
 **สิ่งที่ทำบนเครื่องของคุณ**
 
-- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/workflows/agentic-setup.yml`
+- เขียนไฟล์เฉพาะใน repo: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/copilot-instructions.md` (ถ้าใช้ Copilot), `.github/workflows/agentic-setup.yml`
 - job ใน CI อ่าน repo อย่างเดียว: `contents: read`, `actions/checkout` ล็อกไว้ที่ commit และไม่เก็บ credential ไว้หลัง checkout
 - เพิ่ม hook หนึ่งตัวใน `.claude/settings.json` ซึ่งรัน script Node ขนาดเล็กทุกครั้งที่สั่งงาน
 - รัน `npx skills@1.9.0 add` เพื่อติดตั้ง skill จาก repo GitHub ของคนอื่น โดยล็อกแต่ละตัวไว้ที่ commit ที่แน่นอน
