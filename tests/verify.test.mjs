@@ -160,3 +160,29 @@ test("a wiki article missing from index.md fails", (t) => {
   write(dir, "docs/wiki/wiki/architecture/module-map.md", "# Module map\n");
   assert.deepEqual(verify(dir).failed, ["wiki index.md links every article"]);
 });
+
+test("a Copilot pointer made from the template passes", (t) => {
+  const dir = setUpRepo(t, { workflow: true });
+  write(dir, ".github/copilot-instructions.md", readFileSync(join(SKILL, "assets/copilot-instructions.md"), "utf8").replace("{{PROJECT_NAME}}", "Fixture"));
+  const result = verify(dir);
+  assert.deepEqual(result.failed, []);
+  assert.match(result.stdout, /\.github\/copilot-instructions\.md points at CLAUDE\.md/);
+});
+
+test("a Copilot file that holds its own rules instead of pointing at CLAUDE.md fails", (t) => {
+  const dir = setUpRepo(t);
+  write(dir, ".github/copilot-instructions.md", "# Rules\n\nUse tabs.\n");
+  assert.deepEqual(verify(dir).failed, [".github/copilot-instructions.md points at CLAUDE.md"]);
+});
+
+test("an unfilled Copilot template fails", (t) => {
+  const dir = setUpRepo(t);
+  cpSync(join(SKILL, "assets/copilot-instructions.md"), join(dir, ".github/copilot-instructions.md"));
+  assert.deepEqual(verify(dir).failed, ["no placeholders: .github/copilot-instructions.md"]);
+});
+
+test("an AGENTS.md that does not point at CLAUDE.md fails", (t) => {
+  const dir = setUpRepo(t);
+  write(dir, "AGENTS.md", "# AGENTS.md\n\nUse tabs.\n");
+  assert.deepEqual(verify(dir).failed, ["AGENTS.md points at CLAUDE.md"]);
+});

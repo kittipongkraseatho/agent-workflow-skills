@@ -28,7 +28,8 @@ if (existsSync(workflowsDir)) {
 }
 
 // 2. No unfilled {{PLACEHOLDER}} left in the files this skill writes.
-const docFiles = ["CLAUDE.md", "AGENTS.md"];
+const COPILOT = ".github/copilot-instructions.md";
+const docFiles = ["CLAUDE.md", "AGENTS.md", COPILOT];
 const agentsDir = join(repo, "docs", "agents");
 if (existsSync(agentsDir)) {
   for (const file of readdirSync(agentsDir)) if (file.endsWith(".md")) docFiles.push(`docs/agents/${file}`);
@@ -37,6 +38,12 @@ for (const path of docFiles) {
   if (!existsSync(join(repo, path))) continue;
   const hits = read(path).split(/\r?\n/).map((line, i) => [i + 1, line]).filter(([, line]) => /\{\{[A-Z_]+\}\}/.test(line));
   check(`no placeholders: ${path}`, hits.length === 0, hits.map(([n, line]) => `${n}: ${line.trim()}`).join("\n"));
+}
+
+// 2b. Every other agent's rules file is a pointer to CLAUDE.md, so rules have one home.
+for (const path of ["AGENTS.md", COPILOT]) {
+  if (!existsSync(join(repo, path))) continue;
+  check(`${path} points at CLAUDE.md`, read(path).includes("CLAUDE.md"), "keep the rules in CLAUDE.md and leave only a pointer here (see references/clients.md in the agentic-setup skill)");
 }
 
 // 3. settings.json parses and registers the hook.

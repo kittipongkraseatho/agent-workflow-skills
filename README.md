@@ -3,7 +3,7 @@
 
 **English** · [ไทย](README.th.md)
 
-Skills for AI coding agents (Claude Code and Codex). There is one so far: **`agentic-setup`**.
+Skills for AI coding agents (Claude Code, Codex, Cursor, GitHub Copilot and Antigravity). There is one so far: **`agentic-setup`**.
 
 ## What agentic-setup does
 
@@ -38,9 +38,10 @@ Set up the agentic setup for this repo
 | File | What it is for |
 |---|---|
 | `CLAUDE.md` | All the repo's rules, plus a table of which skill fits which task |
-| `AGENTS.md` | Points Codex and other agents at `CLAUDE.md` (no duplicated rules) |
+| `AGENTS.md` | Points Codex, Cursor and Antigravity at `CLAUDE.md` (no duplicated rules) |
+| `.github/copilot-instructions.md` | The same pointer for GitHub Copilot, only if your team uses it |
 | `.claude/hooks/skill-reminder.mjs` | A hook that reads the skill table from `CLAUDE.md` and reminds the AI on every prompt |
-| `.claude/skills/` and `.agents/skills/` | The same skills for Claude Code and Codex |
+| `.claude/skills/` and `.agents/skills/` | The same skills for every agent (Claude Code reads the first, the others read the second) |
 | `skills-lock.json` | Pins each skill's version so the whole team gets the same copy |
 | `docs/agents/` | The rules for each step of the delivery loop (optional) |
 | `docs/wiki/` | A knowledge wiki the AI writes and keeps current: how the system works today (optional) |
@@ -80,7 +81,7 @@ Tested on a NestJS + Nuxt monorepo and on a Go service.
 node .claude/agentic-setup/verify.mjs .
 ```
 
-It passes when the last line reports every check passed. CI runs the same command on every PR that changes `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `docs/agents/` or `docs/wiki/`, so a broken setup cannot merge unnoticed. To block the merge, make `agentic-setup / verify` a required check in your branch protection or ruleset.
+It passes when the last line reports every check passed. CI runs the same command on every PR that changes `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `skills-lock.json`, `.github/copilot-instructions.md`, `docs/agents/` or `docs/wiki/`, so a broken setup cannot merge unnoticed. To block the merge, make `agentic-setup / verify` a required check in your branch protection or ruleset.
 
 ## Security
 
@@ -88,7 +89,7 @@ It passes when the last line reports every check passed. CI runs the same comman
 
 **What it does on your machine**
 
-- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/workflows/agentic-setup.yml`.
+- Writes files inside the repo only: `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/`, `docs/agents/`, `docs/wiki/`, `skills-lock.json`, `.github/copilot-instructions.md` (if you use Copilot), `.github/workflows/agentic-setup.yml`.
 - The CI job only reads the repo: `contents: read`, `actions/checkout` pinned to a commit, no credentials kept after checkout.
 - Adds one hook to `.claude/settings.json`. It runs a small Node script on every prompt.
 - Runs `npx skills@1.9.0 add` to install skills from other people's GitHub repos, each at a fixed commit.

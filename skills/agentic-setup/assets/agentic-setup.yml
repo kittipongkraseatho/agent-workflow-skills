@@ -10,6 +10,7 @@ on:
       - .agents/**
       - docs/agents/**
       - docs/wiki/**
+      - .github/copilot-instructions.md
       - .github/workflows/agentic-setup.yml
   workflow_dispatch:
 
